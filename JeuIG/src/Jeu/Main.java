@@ -28,12 +28,12 @@ public class Main extends Application {
 
 
         HBox hbox = new HBox();
-        for(int i = 0; i <3; i ++){
-            Label hboxlabel = new Label("1");
-            hbox.getChildren().add(hboxlabel);
-        }
+        Label hboxlabel1 = new Label("1");
+        Label hboxlabel2 = new Label("1");
+        Label hboxlabel3 = new Label("1");
+        hbox.getChildren().addAll(hboxlabel1, hboxlabel2, hboxlabel3);
         root.setCenter(hbox);
-
+        button.setOnAction(new Ecouteur(hboxlabel1, hboxlabel2, hboxlabel3));
 
 
         primaryStage.show();
