@@ -1,8 +1,11 @@
 package Jeu;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
@@ -35,10 +38,17 @@ public class Main extends Application {
         coup.setCenter(coupjoue);
         root.setTop(coup);
 
-
-
         Ecouteur ecouteur = new Ecouteur(coupjoue, hboxlabel1, hboxlabel2, hboxlabel3);
         button.setOnAction(ecouteur);
+
+
+        Button quitbutton = new Button(" ");
+        root.setLeft(quitbutton);
+        Image image = new Image(getClass().getResourceAsStream("../ressources/exit.png"),48,48,true,true);
+        ImageView icon = new ImageView(image);
+        quitbutton.setGraphic(icon);
+
+        quitbutton.setOnAction(event -> Platform.exit());
 
         primaryStage.show();
     }

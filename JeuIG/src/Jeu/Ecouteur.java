@@ -3,6 +3,7 @@ package Jeu;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.control.Label;
+
 import java.util.Random;
 
 /**
@@ -53,5 +54,6 @@ public class Ecouteur implements EventHandler<ActionEvent> {
         }
 
         coupjoue.setText("Hands played: " + cpt + "\nTimes Matched(421): " + cptcoup);
+
     }
 }
