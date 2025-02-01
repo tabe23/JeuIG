@@ -27,9 +27,9 @@ public class Main extends Application {
         root.setBottom(button);
 
         HBox hbox = new HBox(10);
-        Label hboxlabel1 = new Label("1");
-        Label hboxlabel2 = new Label("1");
-        Label hboxlabel3 = new Label("1");
+        Label hboxlabel1 = new Label(" ");
+        Label hboxlabel2 = new Label(" ");
+        Label hboxlabel3 = new Label(" ");
         hbox.getChildren().addAll(hboxlabel1, hboxlabel2, hboxlabel3);
         root.setCenter(hbox);
 

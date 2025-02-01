@@ -1,8 +1,11 @@
 package Jeu;
 
+import com.sun.javafx.menu.MenuItemBase;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 import java.util.Random;
 
@@ -30,6 +33,20 @@ public class Ecouteur implements EventHandler<ActionEvent> {
     }
 
     /**
+     * Changing the numbers to pictures
+     */
+    private void setDiceImage(Label label) {
+        String text = label.getText();
+        label.setText(" ");
+
+        String imagePath = "/ressources/dice" + text + ".png";
+        Image image = new Image(getClass().getResourceAsStream(imagePath));
+        ImageView icon = new ImageView(image);
+
+        label.setGraphic(icon);
+    }
+
+    /**
      * Fonction to handle the events
      * @param event
      */
@@ -54,6 +71,10 @@ public class Ecouteur implements EventHandler<ActionEvent> {
         }
 
         coupjoue.setText("Hands played: " + cpt + "\nTimes Matched(421): " + cptcoup);
+
+        setDiceImage(label1);
+        setDiceImage(label2);
+        setDiceImage(label3);
 
     }
 }
