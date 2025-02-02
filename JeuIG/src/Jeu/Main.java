@@ -6,12 +6,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 
 public class Main extends Application {
+
     /**
      * Setting up the graphical interface
      * @param primaryStage
@@ -21,25 +21,32 @@ public class Main extends Application {
         primaryStage.setTitle("JeuIG");
 
         BorderPane root = new BorderPane();
-        primaryStage.setScene(new Scene(root, 300, 275));
+        primaryStage.setScene(new Scene(root, 500, 275));
 
         Button button = new Button("Jouer");
         root.setBottom(button);
 
-        HBox hbox = new HBox(10);
-        Label hboxlabel1 = new Label(" ");
-        Label hboxlabel2 = new Label(" ");
-        Label hboxlabel3 = new Label(" ");
-        hbox.getChildren().addAll(hboxlabel1, hboxlabel2, hboxlabel3);
+        HBox hbox = new HBox();
+        Button hboxbutton1 = new Button("Click to set goal");
+        hboxbutton1.setId("1");
+        Button hboxbutton2 = new Button("Click to set goal");
+        hboxbutton2.setId("2");
+        Button hboxbutton3 = new Button("Click to set goal");
+        hboxbutton3.setId("3");
+        hbox.getChildren().addAll(hboxbutton1, hboxbutton2, hboxbutton3);
         root.setCenter(hbox);
 
         BorderPane coup = new BorderPane();
-        Label coupjoue = new Label("Hands played: 0\nTimes Matched (421): 0");
+        Label coupjoue = new Label("Hands played: 0\nGoal: Not set");
+        coupjoue.setStyle("-fx-text-fill: white;");
         coup.setCenter(coupjoue);
         root.setTop(coup);
 
-        Ecouteur ecouteur = new Ecouteur(coupjoue, hboxlabel1, hboxlabel2, hboxlabel3);
+        Ecouteur ecouteur = new Ecouteur(coupjoue, hboxbutton1, hboxbutton2, hboxbutton3);
         button.setOnAction(ecouteur);
+        hboxbutton1.setOnAction(ecouteur);
+        hboxbutton2.setOnAction(ecouteur);
+        hboxbutton3.setOnAction(ecouteur);
 
 
         Button quitbutton = new Button(" ");
@@ -50,8 +57,22 @@ public class Main extends Application {
 
         quitbutton.setOnAction(event -> Platform.exit());
 
+        Image backgroundImage = new Image(getClass().getResource("../ressources/bgrnd.jpg").toExternalForm());
+
+        BackgroundImage background = new BackgroundImage(
+                backgroundImage,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.CENTER,
+                new BackgroundSize(100, 100, true, true, false, true)
+        );
+        root.setBackground(new Background(background));
+
+
         primaryStage.show();
     }
+
+
 
     /**
      * Principal running program

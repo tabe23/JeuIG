@@ -1,8 +1,8 @@
 package Jeu;
 
-import com.sun.javafx.menu.MenuItemBase;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -16,18 +16,21 @@ public class Ecouteur implements EventHandler<ActionEvent> {
     private Label coupjoue;
     private int cpt;
     private int cptcoup;
-    private Label label1;
-    private Label label2;
-    private Label label3;
+    private Button button1;
+    private Button button2;
+    private Button button3;
+    private  int goal1, goal2, goal3;
 
+
+    public Ecouteur(){}
     /**
      * Constructor for handling all labels
      */
-    public Ecouteur(Label coupjoue, Label label1, Label label2, Label label3) {
+    public Ecouteur(Label coupjoue, Button button1, Button button2, Button button3) {
         this.coupjoue = coupjoue;
-        this.label1 = label1;
-        this.label2 = label2;
-        this.label3 = label3;
+        this.button1 = button1;
+        this.button2 = button2;
+        this.button3 = button3;
         this.cpt = 0;
         this.cptcoup = 0;
     }
@@ -35,46 +38,90 @@ public class Ecouteur implements EventHandler<ActionEvent> {
     /**
      * Changing the numbers to pictures
      */
-    private void setDiceImage(Label label) {
-        String text = label.getText();
-        label.setText(" ");
-
+    private void setDiceImage(Button button) {
+        String text = button.getText();
         String imagePath = "/ressources/dice" + text + ".png";
         Image image = new Image(getClass().getResourceAsStream(imagePath));
         ImageView icon = new ImageView(image);
 
-        label.setGraphic(icon);
+        button.setGraphic(icon);
     }
 
-    /**
-     * Fonction to handle the events
-     * @param event
-     */
+
+    private void rollDiceForButton(Button button) {
+        Random random = new Random();
+        String rolledValue = String.valueOf(random.nextInt(6) + 1);
+        button.setText(rolledValue);
+        setDiceImage(button);
+    }
+
     @Override
     public void handle(ActionEvent event) {
+        Object source = event.getSource();
+        if (source == button1) {
+            rollDiceForButton(button1);
+            this.goal1 = Integer.parseInt(button1.getText());
+            button1.setText(" ");
+            return;
+        }
+        else{
+            if (source == button2) {
+                rollDiceForButton(button2);
+                this.goal2 = Integer.parseInt(button2.getText());
+                button2.setText(" ");
+                return;
+            }
+            else {
+                if (source == button3) {
+                    rollDiceForButton(button3);
+                    this.goal3 = Integer.parseInt(button3.getText());
+                    button3.setText(" ");
+                    return;
+                }
+            }
+        }
+
+
+        button1.setMouseTransparent(true);
+        button2.setMouseTransparent(true);
+        button3.setMouseTransparent(true);
+
+
         this.cpt += 1;
         System.out.println("Welcome to JeuIG");
         System.out.printf("The button has been pressed %d times so far \n",cpt);
 
-
         Random random = new Random();
-        label1.setText(String.valueOf(random.nextInt(6) + 1));
-        label2.setText(String.valueOf(random.nextInt(6) + 1));
-        label3.setText(String.valueOf(random.nextInt(6) + 1));
+        button1.setText(String.valueOf(random.nextInt(6) + 1));
+        button2.setText(String.valueOf(random.nextInt(6) + 1));
+        button3.setText(String.valueOf(random.nextInt(6) + 1));
 
-        boolean getlab1 = label1.getText().equals("4");
-        boolean getlab2 = label2.getText().equals("2");
-        boolean getlab3 = label3.getText().equals("1");
+        /*
+        -Debugging-
+        System.out.printf("button1 value %s\n",button1.getText());
+        System.out.printf("goal1 value %d\n",goal1);
+        System.out.printf("button1 value %s\n",button2.getText());
+        System.out.printf("goal1 value %d\n",goal2);
+        System.out.printf("button1 value %s\n",button3.getText());
+        System.out.printf("goal1 value %d\n",goal3);
+         */
+
+        boolean getlab1 = button1.getText().equals(String.valueOf(goal1));
+        boolean getlab2 = button2.getText().equals(String.valueOf(goal2));
+        boolean getlab3 = button3.getText().equals(String.valueOf(goal3));
 
         if(getlab1 && getlab2 && getlab3){
             this.cptcoup +=1;
         }
 
-        coupjoue.setText("Hands played: " + cpt + "\nTimes Matched(421): " + cptcoup);
+        coupjoue.setText("Hands played: " + cpt + "\nGoal: " + goal1 + goal2 + goal3 + "\nTimes Matched: " + cptcoup);
 
-        setDiceImage(label1);
-        setDiceImage(label2);
-        setDiceImage(label3);
+        setDiceImage(button1);
+        button1.setText(" ");
+        setDiceImage(button2);
+        button2.setText(" ");
+        setDiceImage(button3);
+        button3.setText(" ");
 
     }
 }
