@@ -1,11 +1,14 @@
 package Jeu;
 
+import javafx.animation.PauseTransition;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.util.Duration;
 
 import java.util.Random;
 
@@ -81,47 +84,52 @@ public class Ecouteur implements EventHandler<ActionEvent> {
             }
         }
 
+        if(goal1 !=0 && goal2 != 0 && goal3 != 0){
+            button1.setMouseTransparent(true);
+            button2.setMouseTransparent(true);
+            button3.setMouseTransparent(true);
 
-        button1.setMouseTransparent(true);
-        button2.setMouseTransparent(true);
-        button3.setMouseTransparent(true);
 
+            this.cpt += 1;
+            System.out.println("Welcome to JeuIG");
+            System.out.printf("The button has been pressed %d times so far \n",cpt);
 
-        this.cpt += 1;
-        System.out.println("Welcome to JeuIG");
-        System.out.printf("The button has been pressed %d times so far \n",cpt);
+            Random random = new Random();
+            button1.setText(String.valueOf(random.nextInt(6) + 1));
+            button2.setText(String.valueOf(random.nextInt(6) + 1));
+            button3.setText(String.valueOf(random.nextInt(6) + 1));
 
-        Random random = new Random();
-        button1.setText(String.valueOf(random.nextInt(6) + 1));
-        button2.setText(String.valueOf(random.nextInt(6) + 1));
-        button3.setText(String.valueOf(random.nextInt(6) + 1));
+            /*
+            -Debugging-
+            System.out.printf("button1 value %s\n",button1.getText());
+            System.out.printf("goal1 value %d\n",goal1);
+            System.out.printf("button1 value %s\n",button2.getText());
+            System.out.printf("goal1 value %d\n",goal2);
+            System.out.printf("button1 value %s\n",button3.getText());
+            System.out.printf("goal1 value %d\n",goal3);
+             */
 
-        /*
-        -Debugging-
-        System.out.printf("button1 value %s\n",button1.getText());
-        System.out.printf("goal1 value %d\n",goal1);
-        System.out.printf("button1 value %s\n",button2.getText());
-        System.out.printf("goal1 value %d\n",goal2);
-        System.out.printf("button1 value %s\n",button3.getText());
-        System.out.printf("goal1 value %d\n",goal3);
-         */
+            boolean getlab1 = button1.getText().equals(String.valueOf(goal1));
+            boolean getlab2 = button2.getText().equals(String.valueOf(goal2));
+            boolean getlab3 = button3.getText().equals(String.valueOf(goal3));
 
-        boolean getlab1 = button1.getText().equals(String.valueOf(goal1));
-        boolean getlab2 = button2.getText().equals(String.valueOf(goal2));
-        boolean getlab3 = button3.getText().equals(String.valueOf(goal3));
+            if(getlab1 && getlab2 && getlab3){
+                this.cptcoup +=1;
+            }
 
-        if(getlab1 && getlab2 && getlab3){
-            this.cptcoup +=1;
+            coupjoue.setText("Hands played: " + cpt + "\nGoal: " + goal1 + goal2 + goal3 + "\nTimes Matched: " + cptcoup);
+
+            setDiceImage(button1);
+            button1.setText(" ");
+            setDiceImage(button2);
+            button2.setText(" ");
+            setDiceImage(button3);
+            button3.setText(" ");
+
         }
-
-        coupjoue.setText("Hands played: " + cpt + "\nGoal: " + goal1 + goal2 + goal3 + "\nTimes Matched: " + cptcoup);
-
-        setDiceImage(button1);
-        button1.setText(" ");
-        setDiceImage(button2);
-        button2.setText(" ");
-        setDiceImage(button3);
-        button3.setText(" ");
-
+        else {
+            System.out.println("Goal cannot be 000 \n Restart the Application please!!!");
+            Platform.exit();
+        }
     }
 }
