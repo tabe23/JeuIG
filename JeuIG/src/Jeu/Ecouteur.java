@@ -41,7 +41,7 @@ public class Ecouteur implements EventHandler<ActionEvent> {
      */
     private void setDiceImage(Button button) {
         String text = button.getText();
-        String imagePath = "/ressources/dice" + text + ".png";
+        String imagePath = "/dice" + text + ".png";
         Image image = new Image(getClass().getResourceAsStream(imagePath));
         ImageView icon = new ImageView(image);
 

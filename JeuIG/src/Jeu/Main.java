@@ -61,13 +61,13 @@ public class Main extends Application {
 
         Button quitbutton = new Button(" ");
         root.setLeft(quitbutton);
-        Image image = new Image(getClass().getResourceAsStream("/ressources/exit.png"),48,48,true,true);
+        Image image = new Image(getClass().getResourceAsStream("/exit.png"),48,48,true,true);
         ImageView icon = new ImageView(image);
         quitbutton.setGraphic(icon);
 
         quitbutton.setOnAction(event -> Platform.exit());
 
-        Image backgroundImage = new Image(getClass().getResourceAsStream("/ressources/bgrnd.jpg"));
+        Image backgroundImage = new Image(getClass().getResourceAsStream("/bgrnd.jpg"));
 
         BackgroundImage background = new BackgroundImage(
                 backgroundImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
